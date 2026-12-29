@@ -21,7 +21,7 @@ type Tab = "lyrics" | "guess" | "queue" | "chat" | "people";
 type Playback = { pos: number; at: number; playing: boolean };
 type Floating = { id: number; emoji: string; username: string; x: number; y: number; drift: number };
 
-const LAVENDER: [number, number, number] = [196, 181, 253];
+const LAVENDER: [number, number, number] = [244, 244, 244];
 const live = (p: Playback) => (p.playing ? p.pos + (performance.now() - p.at) / 1000 : p.pos);
 const NOTICE_ICONS: Record<string, string> = { join: "👋", leave: "🚪", bridge: "💻", host: "👑", lock: "🔒", game: "🎯", skip: "⏭", win: "🎯" };
 
@@ -265,10 +265,10 @@ export default function Room() {
   const who = names.length <= 2 ? names.join(" et ") : `${names.slice(0, 2).join(", ")} et ${names.length - 2} autre${names.length > 3 ? "s" : ""}`;
 
   return (
-    <div className="relative min-h-[100dvh] text-white overflow-x-hidden bg-[#0a0a0c]">
-      {confetti && dims.w > 0 && <Confetti width={dims.w} height={dims.h} recycle={false} numberOfPieces={420} colors={["#fdfcf7", "#c4b5fd", "#fcd34d", "#f9a8d4"]} />}
+    <div className="relative min-h-[100dvh] text-white overflow-x-hidden bg-[#0a0a0f]">
+      {confetti && dims.w > 0 && <Confetti width={dims.w} height={dims.h} recycle={false} numberOfPieces={420} colors={["#f4f4f4", "#c4b5fd", "#fcd34d", "#f9a8d4"]} />}
 
-      {/* ── Fond : pochette floutée + grille canvas OsaNotch ── */}
+      {/* ── Fond : la pochette, floutée ── */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <AnimatePresence>
           {cover && !hiddenTrack && (
@@ -276,9 +276,7 @@ export default function Room() {
               className="absolute inset-0 bg-cover bg-center scale-125 blur-[110px]" style={{ backgroundImage: `url(${cover})` }} />
           )}
         </AnimatePresence>
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[110vw] h-[60vh] rounded-full blur-[120px] transition-colors duration-[1500ms]" style={{ background: `radial-gradient(circle, ${acc(0.22)}, transparent 70%)` }} />
-        <div className="absolute inset-0 osa-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_80%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0c]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0f]" />
       </div>
 
       {/* ── Réactions qui s'envolent ── */}
@@ -312,16 +310,16 @@ export default function Room() {
               <motion.div initial={{ opacity: 0, y: -8, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 className="absolute top-14 w-[300px] rounded-[28px] bg-black border border-white/10 p-5 shadow-2xl">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">Inviter des amis</p>
-                <p className="font-mono text-4xl font-bold tracking-[0.2em] mt-2">{roomId}</p>
-                <div className="mt-4 bg-[#fdfcf7] rounded-2xl p-4 grid place-items-center">
-                  {joinUrl && <QRCodeSVG value={joinUrl} size={200} bgColor="#fdfcf7" fgColor="#111111" />}
+                <p className="text-sm font-semibold text-white/65">Inviter des amis</p>
+                <p className="tabular-nums text-4xl font-bold tabular-nums mt-2">{roomId}</p>
+                <div className="mt-4 bg-[#f4f4f4] rounded-2xl p-4 grid place-items-center">
+                  {joinUrl && <QRCodeSVG value={joinUrl} size={200} bgColor="#f4f4f4" fgColor="#111111" />}
                 </div>
                 <div className="flex gap-2 mt-4">
                   <button onClick={copyLink} className="flex-1 h-10 rounded-full bg-white/10 hover:bg-white/15 text-sm font-semibold flex items-center justify-center gap-2 transition">
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />} {copied ? "Lien copié" : "Copier le lien"}
                   </button>
-                  <button onClick={share} className="w-10 h-10 rounded-full bg-[#fdfcf7] text-black grid place-items-center" aria-label="Partager"><Share2 className="w-4 h-4" /></button>
+                  <button onClick={share} className="w-10 h-10 rounded-full bg-[#f4f4f4] text-black grid place-items-center" aria-label="Partager"><Share2 className="w-4 h-4" /></button>
                 </div>
               </motion.div>
             )}
@@ -330,11 +328,11 @@ export default function Room() {
         <div className="flex justify-end gap-2">
           {(isHost || !hostId) && (
             <button onClick={() => emit("toggle-blind-test", !isBlindTest)}
-              className={`hidden sm:flex h-11 px-4 rounded-full border text-sm font-semibold items-center gap-2 transition ${isBlindTest ? "bg-violet-300 text-black border-violet-300" : "bg-white/[0.06] border-white/10 hover:bg-white/10 text-white/80"}`}>
+              className={`hidden sm:flex h-11 px-4 rounded-full border text-sm font-semibold items-center gap-2 transition ${isBlindTest ? "bg-[#f4f4f4] text-black border-[#f4f4f4]" : "bg-white/[0.06] border-white/10 hover:bg-white/10 text-white/80"}`}>
               <Target className="w-4 h-4" /> <span className="hidden md:inline">{isBlindTest ? "Arrêter" : "Blind test"}</span>
             </button>
           )}
-          <button onClick={openWrapped} className="h-11 px-4 rounded-full bg-[#fdfcf7] text-black text-sm font-bold flex items-center gap-2 hover:scale-[1.03] active:scale-95 transition">
+          <button onClick={openWrapped} className="h-11 px-4 rounded-full bg-[#f4f4f4] text-black text-sm font-bold flex items-center gap-2 hover:bg-white active:scale-95 transition">
             <Sparkles className="w-4 h-4" /> <span className="hidden md:inline">Fin de soirée</span>
           </button>
         </div>
@@ -343,15 +341,10 @@ export default function Room() {
       <main className="relative z-10 mx-auto max-w-[1240px] px-4 sm:px-8 pt-8 lg:pt-10 pb-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] gap-8 lg:gap-12 items-center">
         {/* ── Scène : pochette, titre, contrôles ── */}
         <section className="flex flex-col items-center">
-          <div className="relative w-[min(78vw,360px,40vh)] aspect-square mt-6">
-            {/* halo couleur de la pochette, qui respire en lecture */}
-            <motion.div className="absolute -inset-10 rounded-full blur-3xl" style={{ background: `radial-gradient(circle, ${acc(0.55)}, transparent 68%)` }}
-              animate={playback.playing ? { scale: [1, 1.06, 1], opacity: [0.8, 1, 0.8] } : { scale: 0.92, opacity: 0.5 }}
-              transition={playback.playing ? { duration: 3.2, repeat: Infinity, ease: "easeInOut" } : { duration: 0.6 }} />
-
+          <div className="relative w-[min(78vw,360px,40vh)] aspect-square mt-14 lg:mt-12">
             {/* la mascotte perchée sur la pochette */}
             <div className="absolute -top-[66px] right-5 z-20">
-              <Mascot size={84} mood={greet ? "happy" : buzz ? buzz.mood : mascotMood} wave={greet} glow={acc(0.4)}
+              <Mascot size={84} mood={greet ? "happy" : buzz ? buzz.mood : mascotMood} wave={greet}
                 say={greet ? `Salut ${username} !` : buzz?.say || null} holding={playback.playing && !hiddenTrack && !buzz ? "note" : null} />
             </div>
 
@@ -359,30 +352,28 @@ export default function Room() {
               <AnimatePresence mode="popLayout">
                 {hiddenTrack ? (
                   <motion.div key="blind" initial={{ opacity: 0, rotateY: 90 }} animate={{ opacity: 1, rotateY: 0 }} exit={{ opacity: 0, rotateY: -90 }} transition={{ duration: 0.5 }}
-                    className="absolute inset-0 rounded-[32px] bg-black border border-violet-300/20 overflow-hidden grid place-items-center">
-                    <div className="absolute inset-0 osa-grid opacity-70" />
+                    className="absolute inset-0 rounded-[26px] bg-black border border-white/10 overflow-hidden grid place-items-center">
                     <motion.div className="absolute w-[72%] aspect-square rounded-full"
-                      style={{ background: "repeating-radial-gradient(circle, #141418 0 3px, #0d0d10 3px 6px)", boxShadow: "0 0 80px rgba(196,181,253,0.25)" }}
+                      style={{ background: "repeating-radial-gradient(circle, #141418 0 3px, #0d0d10 3px 6px)" }}
                       animate={{ rotate: 360 }} transition={{ duration: playback.playing ? 4 : 30, repeat: Infinity, ease: "linear" }}>
-                      <div className="absolute inset-[38%] rounded-full bg-violet-300/80" />
+                      <div className="absolute inset-[38%] rounded-full bg-[#f4f4f4]" />
                     </motion.div>
-                    <span className="relative osa-display text-[120px] font-extrabold text-white drop-shadow-[0_6px_30px_rgba(196,181,253,0.6)]">?</span>
+                    <span className="relative osa-display text-[120px] font-extrabold text-white">?</span>
                   </motion.div>
                 ) : showTrack && cover ? (
                   <motion.img key={cover} src={cover} alt="" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}
-                    className="absolute inset-0 w-full h-full object-cover rounded-[32px] border border-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]" />
+                    className="absolute inset-0 w-full h-full object-cover rounded-[26px] border border-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]" />
                 ) : (
                   <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                    className="absolute inset-0 rounded-[32px] bg-black/70 border border-white/10 overflow-hidden flex flex-col items-center justify-center text-center p-8">
-                    <div className="absolute inset-0 osa-grid opacity-60" />
+                    className="absolute inset-0 rounded-[26px] bg-black/70 border border-white/10 overflow-hidden flex flex-col items-center justify-center text-center p-8">
                     <p className="relative osa-display text-2xl font-bold">{showTrack ? "♪" : "En attente d'un Mac"}</p>
                     {!showTrack && (
-                      <p className="relative text-sm text-white/50 mt-3 leading-relaxed max-w-[260px]">
-                        Ouvre <b className="text-white">OsaNotch</b> → <b className="text-white">OsaParty</b> → <b className="text-white">Rejoindre</b> et tape <span className="font-mono text-white">{roomId}</span>.
+                      <p className="relative text-sm text-white/60 mt-3 leading-relaxed max-w-[260px]">
+                        Ouvre <b className="text-white">OsaNotch</b> → <b className="text-white">OsaParty</b> → <b className="text-white">Rejoindre</b> et tape <span className="tabular-nums text-white">{roomId}</span>.
                       </p>
                     )}
                     {!showTrack && (
-                      <a href="https://notch.osalabs.fr" target="_blank" rel="noreferrer" className="relative mt-5 text-xs font-bold bg-[#fdfcf7] text-black rounded-full px-4 py-2 hover:scale-105 transition">Télécharger OsaNotch</a>
+                      <a href="https://notch.osalabs.fr" target="_blank" rel="noreferrer" className="relative mt-5 text-xs font-bold bg-[#f4f4f4] text-black rounded-full px-4 py-2 hover:bg-white transition">Télécharger OsaNotch</a>
                     )}
                   </motion.div>
                 )}
@@ -396,7 +387,7 @@ export default function Room() {
                 <h1 className="osa-display font-extrabold leading-[1.05] line-clamp-2" style={{ fontSize: "clamp(28px, 3.2vw, 42px)" }}>
                   {hiddenTrack ? "Quel est ce titre ?" : showTrack ? track.track : "Le salon est prêt"}
                 </h1>
-                <p className="text-white/55 text-lg mt-2 truncate">
+                <p className="text-white/60 text-lg mt-2 text-balance line-clamp-2">
                   {hiddenTrack ? "Devine-le dans l'onglet de droite" : showTrack ? track.artist : "La musique démarre dès qu'un Mac diffuse."}
                 </p>
               </motion.div>
@@ -407,7 +398,7 @@ export default function Room() {
                 <div className="h-1.5 rounded-full bg-white/[0.12] overflow-hidden">
                   <div className="h-full rounded-full bg-white transition-[width] duration-300 ease-linear" style={{ width: `${progress * 100}%` }} />
                 </div>
-                <div className="flex justify-between mt-2 font-mono text-[11px] text-white/45">
+                <div className="flex justify-between mt-2 tabular-nums text-[11px] text-white/55">
                   <span>{fmtTime(pos)}</span><span>-{fmtTime((track.duration || 0) - pos)}</span>
                 </div>
               </div>
@@ -419,16 +410,16 @@ export default function Room() {
                 className={`relative w-14 h-14 rounded-full grid place-items-center transition ${voted ? "bg-white/[0.14]" : "bg-white/[0.07] hover:bg-white/[0.12]"}`}>
                 <svg className="absolute inset-0 -rotate-90" viewBox="0 0 56 56">
                   <circle cx="28" cy="28" r="26" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="2.5" />
-                  <motion.circle cx="28" cy="28" r="26" fill="none" stroke="#fdfcf7" strokeWidth="2.5" strokeLinecap="round"
+                  <motion.circle cx="28" cy="28" r="26" fill="none" stroke="#f4f4f4" strokeWidth="2.5" strokeLinecap="round"
                     strokeDasharray={2 * Math.PI * 26} animate={{ strokeDashoffset: 2 * Math.PI * 26 * (1 - Math.min(1, skip.votes / Math.max(1, skip.required))) }} />
                 </svg>
                 <SkipForward className="w-5 h-5" />
-                {skip.votes > 0 && <span className="absolute -bottom-6 text-[10px] font-bold text-white/50 font-mono">{skip.votes}/{skip.required}</span>}
+                {skip.votes > 0 && <span className="absolute -bottom-6 text-[10px] font-bold text-white/60 tabular-nums">{skip.votes}/{skip.required}</span>}
               </button>
 
               <motion.button onClick={togglePlay} whileTap={{ scale: 0.9 }} whileHover={{ scale: 1.05 }}
-                className={`w-[76px] h-[76px] rounded-full bg-[#fdfcf7] text-black grid place-items-center ${bridges.length ? "" : "opacity-40"}`}
-                style={{ boxShadow: `0 18px 50px -12px ${acc(0.7)}` }} aria-label={playback.playing ? "Pause" : "Lecture"}>
+                className={`w-[76px] h-[76px] rounded-full bg-[#f4f4f4] text-black grid place-items-center ${bridges.length ? "" : "opacity-40"}`}
+                aria-label={playback.playing ? "Pause" : "Lecture"}>
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span key={playback.playing ? "p" : "l"} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ duration: 0.15 }}>
                     {playback.playing ? <Pause className="w-7 h-7 fill-black" /> : <Play className="w-7 h-7 fill-black ml-1" />}
@@ -449,7 +440,7 @@ export default function Room() {
             </div>
 
             {/* réactions */}
-            <div ref={barRef} className="inline-flex items-center gap-1 mt-7 p-1.5 rounded-full bg-black/55 border border-white/10 backdrop-blur-xl">
+            <div ref={barRef} className="inline-flex items-center gap-1 mt-7 p-1.5 rounded-full bg-[#1a1a20] border border-white/10">
               {REACTIONS.map((e, i) => (
                 <motion.button key={e} onClick={() => react(e)} whileHover={{ y: -3, scale: 1.12 }} whileTap={{ scale: 1.35 }}
                   className="w-11 h-11 rounded-full grid place-items-center text-[22px] hover:bg-white/10 transition-colors" title={`Réaction (${i + 1})`}>
@@ -465,8 +456,8 @@ export default function Room() {
                 {users.length > 5 && <span className="w-7 h-7 rounded-full bg-white/10 ring-2 ring-[#0b0b0e] grid place-items-center text-[10px] font-bold">+{users.length - 5}</span>}
               </div>
               <span className="truncate">{users.length ? `${who} écoute${users.length > 1 ? "nt" : ""}` : "Personne pour l'instant"}</span>
-              <span className={`flex items-center gap-1.5 text-xs font-semibold rounded-full px-2.5 py-1 shrink-0 ${bridges.length ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-200"}`}>
-                <span className={`w-1.5 h-1.5 rounded-full ${bridges.length ? "bg-emerald-400" : "bg-amber-300"}`} />
+              <span className={`flex items-center gap-1.5 text-xs font-semibold rounded-full px-2.5 py-1 shrink-0 ${bridges.length ? "bg-[#32d74b]/10 text-[#32d74b]" : "bg-amber-400/10 text-amber-200"}`}>
+                <span className={`w-1.5 h-1.5 rounded-full ${bridges.length ? "bg-[#32d74b]" : "bg-amber-300"}`} />
                 {bridges.length ? "Mac connecté" : "Aucun Mac"}
               </span>
             </div>
@@ -474,14 +465,14 @@ export default function Room() {
         </section>
 
         {/* ── Panneau : paroles · file · chat · salle ── */}
-        <section className="rounded-[32px] bg-black/55 backdrop-blur-2xl border border-white/[0.08] shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)] flex flex-col h-[560px] lg:h-[min(720px,calc(100dvh-130px))] overflow-hidden">
+        <section className="rounded-[26px] bg-[#121217]/80 border border-white/[0.09] flex flex-col h-[560px] lg:h-[min(720px,calc(100dvh-130px))] overflow-hidden">
           <div className="p-3">
             <div className="flex bg-white/[0.05] rounded-full p-1">
               {tabs.map((t) => {
                 const on = visibleTab === t.id;
                 return (
                   <button key={t.id} onClick={() => setTab(t.id)} className={`relative flex-1 py-2 text-[13px] font-semibold rounded-full transition-colors ${on ? "text-black" : "text-white/55 hover:text-white"}`}>
-                    {on && <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-[#fdfcf7]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+                    {on && <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-[#f4f4f4]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
                     <span className="relative">{t.label}</span>
                     {t.id === "chat" && unread > 0 && !on && (
                       <span className="absolute -top-0.5 right-2 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold text-black grid place-items-center" style={{ background: acc() }}>{unread}</span>
@@ -494,7 +485,7 @@ export default function Room() {
           <div className="relative flex-1 min-h-0">
             <AnimatePresence mode="wait">
               <motion.div key={visibleTab} className="absolute inset-0" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }}>
-                {visibleTab === "lyrics" && <Lyrics lines={lyrics.lines} plain={lyrics.plain} pos={pos} loading={lyrics.loading} hidden={hiddenTrack} />}
+                {visibleTab === "lyrics" && <Lyrics lines={lyrics.lines} plain={lyrics.plain} pos={pos} loading={lyrics.loading} hidden={hiddenTrack} idle={!showTrack} />}
                 {visibleTab === "guess" && <Guess solved={solvedByMe} solvers={solvers} scores={scores} me={username} shake={shake} onGuess={(t) => emit("guess-blind-test", username, t, "")} />}
                 {visibleTab === "queue" && <Queue items={track.queue || []} hidden={isBlindTest} />}
                 {visibleTab === "chat" && <Chat messages={messages} me={username} onSend={(t) => emit("chat-message", username, t)} />}
@@ -515,13 +506,12 @@ export default function Room() {
       {/* ── Écran de fin : expulsé / salon verrouillé ── */}
       <AnimatePresence>
         {fatal && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[300] bg-[#0a0a0c] grid place-items-center p-6">
-            <div className="absolute inset-0 osa-grid opacity-50" />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[300] bg-[#0a0a0f] grid place-items-center p-6">
             <div className="relative flex flex-col items-center text-center">
               <Mascot size={96} mood="sad" />
               <h2 className="osa-display text-4xl font-extrabold mt-8">{fatal.title}</h2>
               <p className="text-white/55 mt-3">{fatal.text}</p>
-              <button onClick={() => router.push("/")} className="mt-8 h-12 px-6 rounded-full bg-[#fdfcf7] text-black font-bold hover:scale-105 transition">Retour à l'accueil</button>
+              <button onClick={() => router.push("/")} className="mt-8 h-12 px-6 rounded-full bg-[#f4f4f4] text-black font-bold hover:bg-white transition">Retour à l'accueil</button>
             </div>
           </motion.div>
         )}

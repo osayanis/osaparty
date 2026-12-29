@@ -18,7 +18,7 @@ export default function Island({
       layout
       onClick={onClick}
       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-      className="relative bg-black text-white rounded-full border border-white/10 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.9)] flex items-center overflow-hidden h-11 px-4"
+      className="relative bg-[#1a1a20] text-white rounded-full border border-white/10 flex items-center overflow-hidden h-11 px-4"
       style={{ minWidth: 196 }}
       title="Inviter des amis"
     >
@@ -31,7 +31,7 @@ export default function Island({
             exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
             className="flex items-center gap-2.5 pr-1 whitespace-nowrap"
           >
-            <span className="w-6 h-6 rounded-full grid place-items-center text-[13px]" style={{ background: `${tone}33` }}>{notice.icon || "•"}</span>
+            <span className="w-2 h-2 rounded-full shrink-0" style={{ background: tone }} />
             <span className="text-[13px] font-semibold max-w-[60vw] truncate">{notice.text}</span>
           </motion.div>
         ) : (
@@ -43,9 +43,9 @@ export default function Island({
             className="flex items-center gap-3 whitespace-nowrap w-full justify-between"
           >
             <Equalizer active={playing} color={isBlindTest ? "#c4b5fd" : accent} />
-            <span className="font-mono text-[13px] font-bold tracking-[0.18em]">#{roomId}</span>
+            <span className="text-[14px] font-bold tabular-nums">{roomId}</span>
             <span className="flex items-center gap-1.5 text-[12px] text-white/60 font-semibold">
-              {isLocked && <Lock className="w-3 h-3 text-white/50" />}
+              {isLocked && <Lock className="w-3 h-3 text-white/60" />}
               <Users className="w-3.5 h-3.5" />
               {count}
             </span>
