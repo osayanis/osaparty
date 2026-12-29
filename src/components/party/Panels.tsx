@@ -27,7 +27,7 @@ function Empty({ mood = "sleep" as const, title, text }: { mood?: "sleep" | "thi
       <Mascot size={56} mood={mood} />
       <div>
         <p className="font-semibold text-white/80">{title}</p>
-        {text && <p className="text-sm text-white/55 mt-1 leading-relaxed">{text}</p>}
+        {text && <p className="text-sm text-white/60 mt-1 leading-relaxed">{text}</p>}
       </div>
     </div>
   );
@@ -48,7 +48,7 @@ export function Lyrics({ lines, plain, pos, loading, hidden, idle }: { lines: Ly
     c.scrollTo({ top: el.offsetTop - c.clientHeight * 0.38, behavior: "smooth" });
   }, [active]);
 
-  if (hidden) return <Empty mood="think" title="Les paroles se cachent" text="Pendant le blind test, pas de triche : à toi de reconnaître le morceau." />;
+  if (hidden) return <Empty mood="think" title="Les paroles se cachent 🤫" text="Pendant le blind test, pas de triche : à toi de reconnaître le morceau." />;
   if (idle) return <Empty title="Les paroles arrivent avec la musique" />;
   if (loading) return <Empty mood="think" title="Je cherche les paroles…" />;
   if (!lines.length) return plain
@@ -83,7 +83,7 @@ export function Lyrics({ lines, plain, pos, loading, hidden, idle }: { lines: Ly
         );
       })}
       <div className="h-[55%]" />
-      <p className="text-xs text-white/55 text-center pb-4">Paroles fournies par LRCLIB</p>
+      <p className="text-[10px] text-white/60 text-center pb-4">Paroles fournies par LRCLIB</p>
     </div>
   );
 }
@@ -95,13 +95,13 @@ function QueueRow({ q, i }: { q: QueueItem; i: number }) {
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}
       className="flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-white/[0.05] transition">
-      <span className="w-5 text-right tabular-nums text-xs text-white/55">{i + 1}</span>
+      <span className="w-5 text-right font-mono text-xs text-white/60">{i + 1}</span>
       <div className="w-10 h-10 rounded-lg bg-white/5 overflow-hidden shrink-0">
         {art && <img src={art} alt="" className="w-full h-full object-cover" />}
       </div>
       <div className="min-w-0">
         <p className="font-semibold text-sm truncate">{q.track}</p>
-        <p className="text-xs text-white/55 truncate">{q.artist}</p>
+        <p className="text-xs text-white/60 truncate">{q.artist}</p>
       </div>
     </motion.div>
   );
@@ -112,7 +112,7 @@ export function Queue({ items, hidden }: { items: QueueItem[]; hidden: boolean }
   if (!items.length) return <Empty mood="idle" title="Rien à suivre pour l'instant" text="La file vient de la playlist du Mac qui diffuse." />;
   return (
     <div className="h-full overflow-y-auto osa-scroll p-3">
-      <p className="px-3 pt-1 pb-3 text-sm font-semibold text-white/65">À suivre</p>
+      <p className="px-3 pt-1 pb-3 text-sm font-semibold text-white/75">À suivre</p>
       {items.map((q, i) => <QueueRow key={`${q.track}-${i}`} q={q} i={i} />)}
     </div>
   );
@@ -131,7 +131,7 @@ export function Chat({ messages, me, onSend }: { messages: ChatMsg[]; me: string
         {messages.map((m, i) => {
           if (m.system) return (
             <div key={i} className="flex justify-center py-1">
-              <span className="text-[11px] text-white/55 bg-white/[0.04] border border-white/[0.06] rounded-full px-3 py-1">{m.text}</span>
+              <span className="text-[11px] text-white/60 bg-white/[0.04] border border-white/[0.06] rounded-full px-3 py-1">{m.text}</span>
             </div>
           );
           const mine = m.username === me;
@@ -141,8 +141,8 @@ export function Chat({ messages, me, onSend }: { messages: ChatMsg[]; me: string
               className={`flex gap-2 ${mine ? "justify-end" : "justify-start"} ${first ? "pt-2" : ""}`}>
               {!mine && <div className="w-7 shrink-0">{first && <Avatar name={m.username} size={28} />}</div>}
               <div className={`max-w-[78%] ${mine ? "items-end" : "items-start"} flex flex-col`}>
-                {first && !mine && <span className="text-[11px] font-bold mb-0.5 ml-1" style={{ color: colorFor(m.username) }}>{m.username} <span className="text-white/55 font-medium">{m.time}</span></span>}
-                <div className={`px-3.5 py-2 text-sm leading-relaxed break-words ${mine ? "bg-[#f4f4f4] text-[#111] rounded-[18px] rounded-br-md" : "bg-white/[0.08] text-white rounded-[18px] rounded-bl-md"}`}>
+                {first && !mine && <span className="text-[11px] font-bold mb-0.5 ml-1" style={{ color: colorFor(m.username) }}>{m.username} <span className="text-white/60 font-medium">{m.time}</span></span>}
+                <div className={`px-3.5 py-2 text-sm leading-relaxed break-words ${mine ? "bg-[#fdfcf7] text-[#111] rounded-[18px] rounded-br-md" : "bg-white/[0.08] text-white rounded-[18px] rounded-bl-md"}`}>
                   {m.text}
                 </div>
               </div>
@@ -160,9 +160,9 @@ export function Chat({ messages, me, onSend }: { messages: ChatMsg[]; me: string
           onChange={(e) => setInput(e.target.value)}
           maxLength={500}
           placeholder="Écris à la salle…"
-          className="flex-1 bg-white/[0.06] border border-white/[0.08] rounded-full px-4 py-2.5 text-sm placeholder:text-white/45 focus:outline-none focus:border-white/25 transition"
+          className="flex-1 bg-white/[0.06] border border-white/[0.08] rounded-full px-4 py-2.5 text-sm placeholder:text-white/50 focus:outline-none focus:border-white/25 transition"
         />
-        <button type="submit" disabled={!input.trim()} className="w-10 h-10 rounded-full bg-[#f4f4f4] text-black grid place-items-center disabled:opacity-30 active:scale-90 transition" aria-label="Envoyer">
+        <button type="submit" disabled={!input.trim()} className="w-10 h-10 rounded-full bg-[#fdfcf7] text-black grid place-items-center disabled:opacity-30 active:scale-90 transition" aria-label="Envoyer">
           <ArrowUp className="w-4 h-4" strokeWidth={2.6} />
         </button>
       </form>
@@ -173,7 +173,7 @@ export function Chat({ messages, me, onSend }: { messages: ChatMsg[]; me: string
 // ── La salle : membres, pont Mac, réglages hôte ──────────────────────────────
 function Toggle({ on, onClick, disabled }: { on: boolean; onClick: () => void; disabled?: boolean }) {
   return (
-    <button onClick={onClick} disabled={disabled} className={`relative w-11 h-6 rounded-full transition ${on ? "bg-[#f4f4f4]" : "bg-white/15"} disabled:opacity-40`}>
+    <button onClick={onClick} disabled={disabled} className={`relative w-11 h-6 rounded-full transition ${on ? "bg-[#fdfcf7]" : "bg-white/15"} disabled:opacity-40`}>
       <motion.span layout transition={{ type: "spring", stiffness: 500, damping: 32 }} className={`absolute top-0.5 w-5 h-5 rounded-full ${on ? "bg-black right-0.5" : "bg-white left-0.5"}`} />
     </button>
   );
@@ -190,7 +190,7 @@ export function People({
   return (
     <div className="h-full overflow-y-auto osa-scroll p-4 space-y-6">
       <section>
-        <p className="text-sm font-semibold text-white/65 px-1 mb-2">Dans la salle · {users.length}</p>
+        <p className="text-sm font-semibold text-white/75 px-1 mb-2">Dans la salle · {users.length}</p>
         <div className="space-y-1">
           <AnimatePresence initial={false}>
             {users.map((u) => (
@@ -200,7 +200,7 @@ export function People({
                 <span className="font-semibold text-sm flex-1 min-w-0 truncate flex items-center gap-1.5">
                   {u.username}
                   {u.id === hostId && <Crown className="w-3.5 h-3.5 text-amber-300 shrink-0" />}
-                  {u.id === socketId && <span className="text-[10px] font-bold text-white/55 bg-white/[0.06] rounded-full px-1.5 py-0.5">toi</span>}
+                  {u.id === socketId && <span className="text-[10px] font-bold text-white/60 bg-white/[0.06] rounded-full px-1.5 py-0.5">toi</span>}
                 </span>
                 {isHost && u.id !== socketId && (
                   <span className="flex gap-1 opacity-0 group-hover:opacity-100 transition">
@@ -215,46 +215,46 @@ export function People({
       </section>
 
       <section>
-        <p className="text-sm font-semibold text-white/65 px-1 mb-2">Diffusion</p>
+        <p className="text-sm font-semibold text-white/75 px-1 mb-2">Diffusion</p>
         {bridges.length ? bridges.map((b) => (
           <div key={b.id} className="flex items-center gap-3 px-3 py-3 rounded-2xl bg-white/[0.04] border border-white/[0.06]">
-            <span className="w-8 h-8 rounded-full bg-[#32d74b]/15 grid place-items-center"><Laptop className="w-4 h-4 text-[#32d74b]" /></span>
+            <span className="w-8 h-8 rounded-full bg-emerald-400/15 grid place-items-center"><Laptop className="w-4 h-4 text-emerald-300" /></span>
             <div className="flex-1">
               <p className="text-sm font-semibold">{bridgeLabel(b.username)}</p>
-              <p className="text-xs text-white/55">pilote Apple Music pour toute la salle</p>
+              <p className="text-xs text-white/60">pilote Apple Music pour toute la salle</p>
             </div>
-            <span className="w-2 h-2 rounded-full bg-[#32d74b] shadow-[0_0_10px_#34d399]" />
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
           </div>
         )) : (
           <div className="px-4 py-4 rounded-2xl bg-white/[0.03] border border-dashed border-white/10 text-sm text-white/55 leading-relaxed">
-            Aucun Mac ne diffuse. Ouvre <b className="text-white">OsaNotch</b> → <b className="text-white">OsaParty</b> → <b className="text-white">Rejoindre</b> avec le code <span className="tabular-nums text-white">{roomId}</span>.
+            Aucun Mac ne diffuse. Ouvre <b className="text-white">OsaNotch</b> → <b className="text-white">OsaParty</b> → <b className="text-white">Rejoindre</b> avec le code <span className="font-mono text-white">{roomId}</span>.
             <a href="https://notch.osalabs.fr" target="_blank" rel="noreferrer" className="block mt-2 text-white underline underline-offset-4 decoration-white/30 hover:decoration-white">Télécharger OsaNotch ↗</a>
           </div>
         )}
       </section>
 
       <section>
-        <p className="text-sm font-semibold text-white/65 px-1 mb-2">Réglages {isHost ? "· tu es l'hôte" : "· réservés à l'hôte"}</p>
+        <p className="text-sm font-semibold text-white/75 px-1 mb-2">Réglages {isHost ? "· tu es l'hôte" : "· réservés à l'hôte"}</p>
         <div className="rounded-2xl bg-white/[0.03] border border-white/[0.06] divide-y divide-white/[0.06]">
           <div className="flex items-center gap-3 px-4 py-3.5">
             {isLocked ? <Lock className="w-4 h-4 text-white/60" /> : <Unlock className="w-4 h-4 text-white/60" />}
-            <div className="flex-1"><p className="text-sm font-semibold">Verrouiller le salon</p><p className="text-xs text-white/55">Plus personne ne peut entrer</p></div>
+            <div className="flex-1"><p className="text-sm font-semibold">Verrouiller le salon</p><p className="text-xs text-white/60">Plus personne ne peut entrer</p></div>
             <Toggle on={isLocked} onClick={onLock} disabled={!isHost} />
           </div>
           <div className="flex items-center gap-3 px-4 py-3.5">
             <span className="text-base">🎯</span>
-            <div className="flex-1"><p className="text-sm font-semibold">Blind test</p><p className="text-xs text-white/55">Pochette, titre et paroles cachés</p></div>
+            <div className="flex-1"><p className="text-sm font-semibold">Blind test</p><p className="text-xs text-white/60">Pochette, titre et paroles cachés</p></div>
             <Toggle on={isBlindTest} onClick={onBlind} disabled={!isHost && !!hostId} />
           </div>
         </div>
       </section>
 
       <section className="pb-2">
-        <p className="text-sm font-semibold text-white/65 px-1 mb-2">Raccourcis</p>
+        <p className="text-sm font-semibold text-white/75 px-1 mb-2">Raccourcis</p>
         <div className="flex flex-wrap gap-2 text-xs text-white/60">
-          <span className="px-2.5 py-1.5 rounded-lg bg-white/[0.05]"><kbd className="tabular-nums text-white">Espace</kbd> lecture / pause</span>
-          <span className="px-2.5 py-1.5 rounded-lg bg-white/[0.05]"><kbd className="tabular-nums text-white">1–6</kbd> réactions</span>
-          <span className="px-2.5 py-1.5 rounded-lg bg-white/[0.05]"><kbd className="tabular-nums text-white">S</kbd> vote skip</span>
+          <span className="px-2.5 py-1.5 rounded-lg bg-white/[0.05]"><kbd className="font-mono text-white">Espace</kbd> lecture / pause</span>
+          <span className="px-2.5 py-1.5 rounded-lg bg-white/[0.05]"><kbd className="font-mono text-white">1–6</kbd> réactions</span>
+          <span className="px-2.5 py-1.5 rounded-lg bg-white/[0.05]"><kbd className="font-mono text-white">S</kbd> vote skip</span>
         </div>
       </section>
     </div>
@@ -287,32 +287,32 @@ export function Guess({
     <div className="h-full flex flex-col">
       <div className="p-4 pb-2">
         {solved ? (
-          <div className="rounded-2xl bg-[#32d74b]/10 border border-emerald-400/20 px-4 py-3 text-sm text-emerald-200 font-semibold">
+          <div className="rounded-2xl bg-emerald-400/10 border border-emerald-400/20 px-4 py-3 text-sm text-emerald-200 font-semibold">
             Bien joué ! Attends le prochain morceau 🎉
           </div>
         ) : (
           <motion.div key={shake} animate={shake ? { x: [0, -10, 10, -6, 6, 0] } : {}} transition={{ duration: 0.4 }}
-            className="flex items-center gap-2 bg-white/[0.06] border border-white/[0.08] rounded-full px-4 focus-within:border-white/50 transition">
-            <Search className="w-4 h-4 text-white/55" />
-            <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="C'est quoi ce son ?" className="flex-1 bg-transparent py-3 text-sm placeholder:text-white/45 focus:outline-none" />
+            className="flex items-center gap-2 bg-white/[0.06] border border-white/[0.08] rounded-full px-4 focus-within:border-violet-300/40 transition">
+            <Search className="w-4 h-4 text-white/60" />
+            <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="C'est quoi ce son ?" className="flex-1 bg-transparent py-3 text-sm placeholder:text-white/50 focus:outline-none" />
           </motion.div>
         )}
-        <p className="text-[11px] text-white/55 mt-2 px-2">Les 3 premiers marquent 10 · 6 · 3 pts{solvers.length ? ` — déjà trouvé par ${solvers.join(", ")}` : ""}</p>
+        <p className="text-[11px] text-white/60 mt-2 px-2">Les 3 premiers marquent 10 · 6 · 3 pts{solvers.length ? ` — déjà trouvé par ${solvers.join(", ")}` : ""}</p>
       </div>
       <div className="flex-1 overflow-y-auto osa-scroll px-3 pb-3">
         {results.map((r) => (
           <button key={r.trackId} onClick={() => { onGuess(r.trackName); }} className="w-full flex items-center gap-3 px-2 py-2 rounded-2xl hover:bg-white/[0.06] text-left transition">
             <img src={r.artworkUrl60} alt="" className="w-10 h-10 rounded-lg" />
-            <div className="min-w-0"><p className="text-sm font-semibold truncate">{r.trackName}</p><p className="text-xs text-white/55 truncate">{r.artistName}</p></div>
+            <div className="min-w-0"><p className="text-sm font-semibold truncate">{r.trackName}</p><p className="text-xs text-white/60 truncate">{r.artistName}</p></div>
           </button>
         ))}
         {!results.length && (
           <div className="px-2 pt-3">
-            <p className="text-sm font-semibold text-white/65 mb-2">Classement</p>
-            {board.length === 0 && <p className="text-sm text-white/55">Personne n'a encore marqué.</p>}
+            <p className="text-sm font-semibold text-white/75 mb-2">Classement</p>
+            {board.length === 0 && <p className="text-sm text-white/60">Personne n'a encore marqué.</p>}
             {board.map(([name, pts], i) => (
               <div key={name} className="flex items-center gap-3 py-2">
-                <span className="w-6 text-center">{["🥇", "🥈", "🥉"][i] || <span className="text-white/55 text-xs tabular-nums">{i + 1}</span>}</span>
+                <span className="w-6 text-center">{["🥇", "🥈", "🥉"][i] || <span className="text-white/60 text-xs font-mono">{i + 1}</span>}</span>
                 <Avatar name={name} size={26} />
                 <span className={`flex-1 text-sm font-semibold truncate ${name === me ? "text-white" : "text-white/75"}`}>{name}{name === me && " (toi)"}</span>
                 <span className="osa-display font-extrabold text-sm">{pts}</span>

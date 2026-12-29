@@ -48,14 +48,14 @@ export default function Wrapped({ data, roomId, accent, onClose }: { data: Wrapp
     s.push({ key: "intro", node: (
       <div className="flex flex-col items-center text-center">
         <Mascot size={120} mood="happy" wave glow={`${accent}`} />
-        <p className="mt-10 text-white/60 text-lg font-semibold">OsaParty Wrapped</p>
+        <p className="mt-10 text-white/70 text-lg font-semibold">OsaParty Wrapped</p>
         <h2 className="osa-display text-5xl font-extrabold mt-3 leading-[0.95]">Quelle<br />soirée.</h2>
         <p className="mt-6 text-white/60 text-sm">Salon #{roomId}{facts.duration ? ` · ${facts.duration}` : ""}</p>
       </div>
     ) });
     s.push({ key: "tracks", node: (
       <div className="text-center">
-        <p className="text-white/60 text-lg font-semibold">Vous avez écouté</p>
+        <p className="text-white/70 text-lg font-semibold">Vous avez écouté</p>
         <p className="osa-display text-[120px] font-extrabold leading-none mt-4" style={{ color: accent }}>{data.history.length}</p>
         <p className="osa-display text-3xl font-bold">morceau{data.history.length > 1 ? "x" : ""}</p>
         {facts.duration && <p className="mt-6 text-white/60">en {facts.duration}, ensemble.</p>}
@@ -63,7 +63,7 @@ export default function Wrapped({ data, roomId, accent, onClose }: { data: Wrapp
     ) });
     s.push({ key: "vibe", node: (
       <div className="w-full">
-        <p className="text-white/60 text-lg font-semibold text-center mb-8">L'ambiance</p>
+        <p className="text-white/70 text-lg font-semibold text-center mb-8">L'ambiance</p>
         <div className="grid grid-cols-2 gap-3">
           {[
             { n: data.stats.emojisSent, l: "réactions" },
@@ -82,33 +82,33 @@ export default function Wrapped({ data, roomId, accent, onClose }: { data: Wrapp
     ) });
     if (facts.chatter || facts.hype) s.push({ key: "mvp", node: (
       <div className="w-full text-center">
-        <p className="text-white/60 text-lg font-semibold mb-8">Les MVP</p>
+        <p className="text-white/70 text-lg font-semibold mb-8">Les MVP</p>
         {facts.chatter && (
           <div className="rounded-3xl bg-white/[0.06] border border-white/10 p-5 mb-3">
             <p className="text-white/60 text-xs font-semibold">💬 La pipelette</p>
             <p className="osa-display text-3xl font-extrabold mt-1">{facts.chatter[0]}</p>
-            <p className="text-white/55 text-xs mt-1">{facts.chatter[1].messages} messages</p>
+            <p className="text-white/60 text-xs mt-1">{facts.chatter[1].messages} messages</p>
           </div>
         )}
         {facts.hype && (
           <div className="rounded-3xl bg-white/[0.06] border border-white/10 p-5">
             <p className="text-white/60 text-xs font-semibold">🔥 L'ambianceur</p>
             <p className="osa-display text-3xl font-extrabold mt-1">{facts.hype[0]}</p>
-            <p className="text-white/55 text-xs mt-1">{facts.hype[1].reactions} réactions</p>
+            <p className="text-white/60 text-xs mt-1">{facts.hype[1].reactions} réactions</p>
           </div>
         )}
       </div>
     ) });
     if (facts.artist) s.push({ key: "artist", node: (
       <div className="text-center">
-        <p className="text-white/60 text-lg font-semibold">Artiste de la soirée</p>
+        <p className="text-white/70 text-lg font-semibold">Artiste de la soirée</p>
         <p className="osa-display text-5xl font-extrabold mt-8 leading-tight" style={{ color: accent }}>{facts.artist[0]}</p>
         <p className="mt-4 text-white/60">{facts.artist[1]} morceau{facts.artist[1] > 1 ? "x" : ""} sur la playlist</p>
       </div>
     ) });
     if (facts.podium.length) s.push({ key: "podium", node: (
       <div className="w-full text-center">
-        <p className="text-white/60 text-lg font-semibold mb-8">Blind test</p>
+        <p className="text-white/70 text-lg font-semibold mb-8">Blind test</p>
         {facts.podium.map(([name, pts], i) => (
           <motion.div key={name} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.12 }}
             className="flex items-center justify-between rounded-2xl bg-white/[0.06] border border-white/10 px-5 py-4 mb-2.5">
@@ -120,14 +120,14 @@ export default function Wrapped({ data, roomId, accent, onClose }: { data: Wrapp
     ) });
     s.push({ key: "playlist", node: (
       <div className="w-full">
-        <p className="text-white/60 text-lg font-semibold text-center mb-6">La playlist</p>
+        <p className="text-white/70 text-lg font-semibold text-center mb-6">La playlist</p>
         <div className="max-h-[42vh] overflow-y-auto pr-1 space-y-1.5 osa-scroll">
-          {data.history.length === 0 && <p className="text-center text-white/55 text-sm">Aucun morceau joué ce soir.</p>}
+          {data.history.length === 0 && <p className="text-center text-white/60 text-sm">Aucun morceau joué ce soir.</p>}
           {data.history.map((h, i) => (
             <div key={i} className="flex items-baseline gap-3 text-sm">
-              <span className="text-white/55 tabular-nums w-6 text-right">{i + 1}</span>
+              <span className="text-white/60 font-mono w-6 text-right">{i + 1}</span>
               <span className="font-semibold truncate">{h.track}</span>
-              <span className="text-white/55 truncate">{h.artist}</span>
+              <span className="text-white/60 truncate">{h.artist}</span>
             </div>
           ))}
         </div>
@@ -139,7 +139,7 @@ export default function Wrapped({ data, roomId, accent, onClose }: { data: Wrapp
               a.download = `OsaParty_${roomId}.txt`;
               a.click();
             }}
-            className="flex-1 bg-[#f4f4f4] text-black rounded-full py-3 font-bold text-sm flex items-center justify-center gap-2 hover:bg-white active:scale-95 transition"
+            className="flex-1 bg-[#fdfcf7] text-black rounded-full py-3 font-bold text-sm flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition"
           >
             <Download className="w-4 h-4" /> Exporter
           </button>
@@ -188,6 +188,7 @@ export default function Wrapped({ data, roomId, accent, onClose }: { data: Wrapp
           else setStep((s) => Math.min(last, s + 1));
         }}
       >
+        <div className="absolute inset-0 osa-grid opacity-70" />
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[130%] h-72 rounded-full blur-3xl opacity-40" style={{ background: `radial-gradient(circle, ${accent}, transparent 70%)` }} />
         {/* barres de progression façon stories */}
         <div className="absolute top-5 left-5 right-5 flex gap-1.5 z-10">
