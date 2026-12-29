@@ -85,8 +85,8 @@ export default function HomeScene({ mood, say, holding, children }: { mood: Mood
               {[0, 1, 2].map((d) => { const w = song.words[(line + d) % 6]; return <motion.span key={`${n}-${(line + d) % 6}`} layout transition={{ type: "spring", stiffness: 300, damping: 30 }} className="block font-bold leading-[1.12]" style={{ fontSize: "9.2cqw", color: d ? "rgba(255,255,255,.45)" : "#fff" }}>{w}</motion.span>; })}
             </div>
             <div className="flex items-center" style={{ gap: "7cqw" }}>
-              <button type="button" onClick={() => setOn(!on)} aria-label={on ? "Mettre la démonstration en pause" : "Relancer la démonstration"} className="rounded-full bg-white text-black grid place-items-center active:scale-90 transition" style={{ width: "25cqw", height: "25cqw" }}>{on ? <Pause className="w-1/2 h-1/2" fill="currentColor" strokeWidth={0} /> : <Play className="w-1/2 h-1/2 translate-x-[8%]" fill="currentColor" strokeWidth={0} />}</button>
-              <button type="button" onClick={next} aria-label="Morceau suivant, démonstration" className="grid place-items-center active:scale-90 transition" style={{ width: "20cqw", height: "20cqw" }}><SkipForward className="w-3/4 h-3/4" fill="currentColor" /></button>
+              <button type="button" onPointerDown={() => setOn(!on)} onClick={(e) => { if (e.detail === 0) setOn(!on); }} aria-label={on ? "Mettre la démonstration en pause" : "Relancer la démonstration"} className="rounded-full bg-white text-black grid place-items-center active:scale-90 transition" style={{ width: "25cqw", height: "25cqw" }}>{on ? <Pause className="w-1/2 h-1/2" fill="currentColor" strokeWidth={0} /> : <Play className="w-1/2 h-1/2 translate-x-[8%]" fill="currentColor" strokeWidth={0} />}</button>
+              <button type="button" onPointerDown={next} onClick={(e) => { if (e.detail === 0) next(); }} aria-label="Morceau suivant, démonstration" className="grid place-items-center active:scale-90 transition" style={{ width: "20cqw", height: "20cqw" }}><SkipForward className="w-3/4 h-3/4" fill="currentColor" /></button>
             </div>
           </div>
         </Tel></div>
