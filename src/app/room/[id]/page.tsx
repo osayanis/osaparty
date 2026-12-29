@@ -278,7 +278,7 @@ export default function Room() {
           )}
         </AnimatePresence>
         {/* la lumière du salon prend la couleur de la pochette */}
-        <div className="osa-sky" style={{ "--lit": acc(), "--lit2": cover && !hiddenTrack ? acc() : "#8a3cff", "--ac": acc() } as React.CSSProperties}><i className="a" /><i className="b" /><i className="c" /><div className="g" /><div className="n" /></div>
+        <div className="osa-sky" style={{ "--lit": acc(), "--lit2": cover && !hiddenTrack ? acc() : "#8a3cff", "--ac": acc() } as React.CSSProperties}><div className="n" /></div>
       </div>
 
       {/* ── Réactions qui s'envolent ── */}
@@ -344,14 +344,10 @@ export default function Room() {
         {/* ── Scène : pochette, titre, contrôles ── */}
         <section className="flex flex-col items-center">
           <div className="relative w-[min(78vw,360px,40vh)] aspect-square mt-6">
-            {/* halo couleur de la pochette, qui respire en lecture */}
-            <motion.div className="absolute -inset-10 rounded-full blur-3xl" style={{ background: `radial-gradient(circle, ${acc(0.55)}, transparent 68%)` }}
-              animate={playback.playing ? { scale: [1, 1.06, 1], opacity: [0.8, 1, 0.8] } : { scale: 0.92, opacity: 0.5 }}
-              transition={playback.playing ? { duration: 3.2, repeat: Infinity, ease: "easeInOut" } : { duration: 0.6 }} />
 
             {/* la mascotte perchée sur la pochette */}
             <div className="absolute -top-[66px] right-5 z-20">
-              <Mascot size={84} mood={greet ? "happy" : buzz ? buzz.mood : mascotMood} wave={greet} glow={acc(0.4)}
+              <Mascot size={84} mood={greet ? "happy" : buzz ? buzz.mood : mascotMood} wave={greet}
                 say={greet ? `Salut ${username} !` : buzz?.say || null} holding={playback.playing && !hiddenTrack && !buzz ? "note" : null} />
             </div>
 
